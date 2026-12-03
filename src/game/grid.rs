@@ -17,6 +17,9 @@ pub struct Grid {
     pub size_y: usize,
     
     pub cells: Vec<Cell>,
+
+    pub flagged_count: i32,
+    pub mine_count: usize,
 }
 
 impl Grid {
@@ -50,6 +53,9 @@ impl Grid {
             size_y,
 
             cells,
+
+            flagged_count: 0,
+            mine_count
         };
 
         // Find a safe starting cell.
@@ -155,6 +161,7 @@ impl Grid {
 
         if cell.is_hidden {
             cell.is_flagged = !cell.is_flagged;
+            self.flagged_count += if cell.is_flagged {1} else {-1};
         }
     }
 

@@ -16,8 +16,9 @@ fn main() {
         current_grid.step(&raylib_handle);
 
         let mut drawing = raylib_handle.begin_drawing(&raylib_thread);
-        drawing.clear_background(Color::WHITE);
+        drawing.clear_background(Color::GRAY);
 
         render::draw_grid(&mut drawing, &current_grid);
+        render::draw_remaining_mine_count(&mut drawing, &current_grid);
     }
 }

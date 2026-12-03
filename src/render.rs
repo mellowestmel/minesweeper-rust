@@ -11,6 +11,22 @@ pub fn init() -> (RaylibHandle, RaylibThread) {
         .build()
 }
 
+pub fn draw_remaining_mine_count(drawing: &mut RaylibDrawHandle<'_>, grid: &Grid) {
+    let remaining = grid.mine_count as i32 - grid.flagged_count;
+    let text = &format!("mines left: {}", remaining);
+
+    drawing.draw_text(
+        &text,
+
+        15,
+        WINDOW::HEIGHT - 50,
+
+        50,
+
+        Color::BLACK,
+    );
+}
+
 pub fn draw_cell(drawing: &mut RaylibDrawHandle<'_>, x: i32, y: i32, grid: &Grid, cell: Cell, neighbor_mine_count: usize) {
     let mut color = 
         if cell.is_hidden {
@@ -46,7 +62,7 @@ pub fn draw_cell(drawing: &mut RaylibDrawHandle<'_>, x: i32, y: i32, grid: &Grid
     if !cell.is_hidden || cell.is_flagged {
         let text =
             if cell.is_flagged {
-                "F".to_string()
+                GRID::CELL_FLAG_SYMBOL.to_string()
             } else if !cell.is_hidden && !cell.is_mine {
                 if neighbor_mine_count > 0 {
                     neighbor_mine_count.to_string()
@@ -54,7 +70,17 @@ pub fn draw_cell(drawing: &mut RaylibDrawHandle<'_>, x: i32, y: i32, grid: &Grid
                     String::new()
                 }
             } else {
-                String::new()
+                GRID::CELL_MINE_SYMBOL.to_string()
+            };
+
+        let color = 
+            if !cell.is_hidden && !cell.is_mine && neighbor_mine_count > 0 {
+                GRID::CELL_NUMBER_COLORS
+                    .get(neighbor_mine_count - 1)
+                    .copied()
+                    .unwrap_or(Color::BLACK)
+            } else {
+                Color::BLACK
             };
 
         drawing.draw_text(
@@ -65,7 +91,7 @@ pub fn draw_cell(drawing: &mut RaylibDrawHandle<'_>, x: i32, y: i32, grid: &Grid
 
             GRID::CELL_SIZE,
 
-            Color::BLACK,
+            color,
         );
     }
 }
