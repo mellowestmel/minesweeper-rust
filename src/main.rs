@@ -6,11 +6,17 @@ mod game;
 
 fn main() {
     let (mut raylib_handle, raylib_thread) = render::init();
-    let mut current_grid = game::grid::Grid::create(15, 15, (15*15)/5);
+
+    // grid config, replace with like a difficulty system or smth later
+    let grid_size_x = 15;
+    let grid_size_y = 15;
+    let mine_count = (grid_size_x * grid_size_y) / 5;
+
+    let mut current_grid = game::grid::Grid::create(grid_size_x, grid_size_y, mine_count);
 
     while !raylib_handle.window_should_close() {
         if raylib_handle.is_key_released(KeyboardKey::KEY_R) {
-            current_grid = game::grid::Grid::create(15, 15, (15*15)/5);
+            current_grid = game::grid::Grid::create(grid_size_x, grid_size_y, mine_count);
         }
 
         current_grid.step(&raylib_handle);
